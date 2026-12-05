@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ContactSection, QuickContactLinks, SocialLinks } from "@/components/contact-links";
 import { PortfolioAction } from "@/components/portfolio-action";
 import { ProjectQrLink } from "@/components/project-qr-link";
@@ -107,6 +108,7 @@ export function PortfolioPage({ locale }: { locale: Locale }) {
     { label: copy.home, href: "#home" },
     { label: copy.about, href: "#about" },
     { label: copy.projects, href: "#projects" },
+    ...(locale === "fa" ? [{ label: "خدمات و تعرفه‌ها", href: "/persian/pricing" }] : []),
     { label: copy.contact, href: "#contact" },
   ];
 
@@ -116,7 +118,7 @@ export function PortfolioPage({ locale }: { locale: Locale }) {
       <header id="home" className="site-header">
         <div className="container header-inner">
           <nav className="site-nav" aria-label={copy.navigation}>
-            {navigation.map(({ href, label }) => <a href={href} key={href}>{label}</a>)}
+            {navigation.map(({ href, label }) => <Link href={href} key={href}>{label}</Link>)}
             <a className="language-link" href={copy.languageHref} hrefLang={locale === "fa" ? "en" : "fa"} lang={locale === "fa" ? "en" : "fa"} aria-label={copy.languageLabel}>
               {copy.language}
             </a>
