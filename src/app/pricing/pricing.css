@@ -9,7 +9,7 @@
 .pricing-navigation,
 .pricing-backLink,
 .pricing-intro,
-.pricing-sampleBadge,
+.pricing-currencyBadge,
 .pricing-serviceName,
 .pricing-price,
 .pricing-notice {
@@ -56,7 +56,8 @@
   white-space: nowrap;
 }
 
-.pricing-navigation a[aria-current="page"] {
+.pricing-navigation a[aria-current="page"],
+.pricing-navigation a[href="/pricing"] {
   color: var(--accent);
   border-block-end-color: var(--accent);
 }
@@ -85,6 +86,171 @@
   outline: none;
 }
 
+.pricing-overview {
+  padding-block: 20px 16px;
+}
+
+.pricing-categoryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-block-start: 12px;
+}
+
+.pricing-categoryCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid #40525e;
+  border-radius: 16px;
+  background: var(--strip);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.pricing-categoryCard:hover,
+.pricing-categoryCard:focus-visible {
+  border-color: var(--accent);
+  background: var(--pill);
+}
+
+.pricing-cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-end: 28px;
+  color: var(--accent);
+}
+
+.pricing-cardTop svg {
+  width: 40px;
+  height: 40px;
+}
+
+.pricing-cardTop > span {
+  color: var(--tech-text);
+  font-size: 0.875rem;
+}
+
+.pricing-categoryCard h2 {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  line-height: 1.8;
+}
+
+.pricing-cardDescription {
+  margin-block-start: 12px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 2;
+}
+
+.pricing-cardTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 24px 32px;
+}
+
+.pricing-cardTags li {
+  padding: 4px 10px;
+  border: 1px solid #40525e;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.pricing-cardBottom {
+  margin-block-start: auto;
+  padding-block-start: 20px;
+  border-block-start: 1px solid #40525e;
+}
+
+.pricing-cardBottom p {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.pricing-cardAction,
+.pricing-consultLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-block-start: 12px;
+  min-height: 44px;
+  color: var(--accent);
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
+.pricing-cardAction > span,
+.pricing-consultLink > span {
+  font-size: 1.5rem;
+}
+
+.pricing-overviewNote {
+  margin-block-start: 28px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 2;
+  text-align: center;
+}
+
+.pricing-categoryNavigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-start: 24px;
+}
+
+.pricing-categoryNavigation a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid #40525e;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.pricing-categoryNavigation a[aria-current="page"] {
+  border-color: var(--accent);
+  background: var(--pill);
+  color: var(--accent);
+}
+
+.pricing-categoryNavigation a:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.pricing-platformPanel {
+  max-width: 860px;
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid #40525e;
+  border-radius: 16px;
+  background: var(--strip);
+}
+
+.pricing-platformPanel h2 {
+  margin-block: 10px 16px;
+  font-size: clamp(1.25rem, 2.4vw, 1.875rem);
+  line-height: 1.8;
+}
+
+.pricing-platformPanel > p:not(.pricing-eyebrow) {
+  color: var(--muted);
+  line-height: 2.1;
+}
+
+.pricing-consultLink {
+  display: inline-flex;
+  margin-block-start: 28px;
+}
+
 .pricing-intro {
   justify-content: space-between;
   gap: 24px;
@@ -110,7 +276,7 @@
   font-size: 1rem;
 }
 
-.pricing-sampleBadge {
+.pricing-currencyBadge {
   flex: none;
   gap: 10px;
   padding: 5px 13px;
@@ -120,7 +286,7 @@
   white-space: nowrap;
 }
 
-.pricing-sampleBadge > span {
+.pricing-currencyBadge > span {
   width: 9px;
   height: 9px;
   border-radius: 50%;
@@ -217,13 +383,6 @@
   font-weight: 750;
 }
 
-.pricing-itemDescription {
-  margin-block-start: 2px;
-  color: var(--muted);
-  font-size: 0.8125rem;
-  font-weight: 400;
-}
-
 .pricing-detail {
   color: var(--muted);
   line-height: 1.9;
@@ -246,9 +405,25 @@
   text-align: end;
 }
 
-.pricing-tableNote {
-  margin-block-start: 10px;
-  padding-inline: 20px;
+.pricing-renewalList {
+  overflow: hidden;
+  border: 1px solid #40525e;
+  border-radius: 10px;
+}
+
+.pricing-renewalList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+}
+
+.pricing-renewalList li + li {
+  border-block-start: 1px solid #344550;
+}
+
+.pricing-renewalList p {
   color: var(--muted);
   font-size: 0.8125rem;
 }
@@ -305,12 +480,31 @@
     align-items: flex-start;
   }
 
-  .pricing-sampleBadge {
+  .pricing-currencyBadge {
     margin-block-start: 44px;
   }
 }
 
 @media (max-width: 720px) {
+  .pricing-categoryGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .pricing-cardTop {
+    margin-block-end: 20px;
+  }
+
+  .pricing-categoryNavigation a {
+    flex: 1 1 140px;
+    padding-inline: 10px;
+    font-size: 0.75rem;
+  }
+
+  .pricing-categoryNavigation a:first-child {
+    flex-basis: 100%;
+  }
+
   .pricing-page {
     width: calc(100% - 32px);
   }
@@ -362,7 +556,7 @@
     font-size: 0.875rem;
   }
 
-  .pricing-sampleBadge {
+  .pricing-currencyBadge {
     margin-block-start: 0;
   }
 
@@ -427,8 +621,15 @@
     font-size: 1.25rem;
   }
 
-  .pricing-tableNote {
-    padding-inline: 0;
+  .pricing-renewalList li {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px;
+  }
+
+  .pricing-renewalList p {
+    padding-inline-start: 39px;
   }
 
   .pricing-notice {
@@ -452,7 +653,8 @@
   }
 
   .pricing-header,
-  .pricing-sampleBadge {
+  .pricing-categoryNavigation,
+  .pricing-currencyBadge {
     display: none;
   }
 
@@ -464,9 +666,8 @@
   .pricing-eyebrow,
   .pricing-description,
   .pricing-sectionSubtitle,
-  .pricing-itemDescription,
   .pricing-detail,
-  .pricing-tableNote {
+  .pricing-renewalList p {
     color: #444;
   }
 

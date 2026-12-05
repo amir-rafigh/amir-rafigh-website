@@ -108,7 +108,7 @@ export function PortfolioPage({ locale }: { locale: Locale }) {
     { label: copy.home, href: "#home" },
     { label: copy.about, href: "#about" },
     { label: copy.projects, href: "#projects" },
-    ...(locale === "fa" ? [{ label: "خدمات و تعرفه‌ها", href: "/persian/pricing" }] : []),
+    ...(locale === "fa" ? [{ label: "خدمات و تعرفه‌ها", href: "/pricing" }] : []),
     { label: copy.contact, href: "#contact" },
   ];
 
