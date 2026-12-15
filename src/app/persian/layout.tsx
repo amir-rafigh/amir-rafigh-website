@@ -1,14 +1,8 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { vazirmatn } from "@/app/fonts/vazirmatn";
 import { persianProfile } from "@/data/portfolio-locales";
 import "../globals.css";
 import "./persian.css";
-
-const vazirmatn = localFont({
-  src: "../fonts/vazirmatn.woff2",
-  weight: "100 900",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: `${persianProfile.name} | ${persianProfile.role}`,
