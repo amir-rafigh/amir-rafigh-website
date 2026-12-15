@@ -14,7 +14,7 @@ export const readyTemplateServices: PricingItem[] = [
     id: "static-restaurant-menu",
     title: "طراحی منوی استاتیک رستوران",
     description: "نمایش آبشاری دسته‌بندی‌ها، تصویر، نام و محتویات غذاها",
-    price: 16_000_000,
+    price: 15_000_000,
     icon: "wordpress",
   },
   {
@@ -29,6 +29,13 @@ export const readyTemplateServices: PricingItem[] = [
     title: "پنل مدیریت منو",
     description: "مدیریت دسته‌بندی‌ها، حذف و افزودن غذاها و تصاویر آن‌ها",
     price: 4_500_000,
+    icon: "code",
+  },
+  {
+    id: "landing-contact-pages",
+    title: "طراحی صفحات لندینگ و تماس با ما",
+    description: "طراحی صفحات معرفی و ارتباط با رستوران",
+    price: 8_000_000,
     icon: "code",
   },
 ];
@@ -59,7 +66,7 @@ export const customTemplateServices: PricingItem[] = [
     id: "landing-contact-pages",
     title: "طراحی صفحات لندینگ و تماس با ما",
     description: "طراحی صفحات معرفی و ارتباط با رستوران",
-    price: 5_000_000,
+    price: 10_000_000,
     icon: "code",
   },
 ];
