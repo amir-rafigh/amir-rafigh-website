@@ -1,0 +1,11 @@
+html[lang="fa"] {
+  --body-size: clamp(0.9375rem, 1.25vw, 1.0625rem);
+}
+
+html[lang="fa"] body {
+  line-height: 1.85;
+}
+
+html[lang="fa"] .skip-link {
+  inset-inline: 12px auto;
+}

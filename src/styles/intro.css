@@ -1,0 +1,37 @@
+.intro {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: clamp(3rem, 14vh, 10rem) 1.5rem;
+}
+
+.intro h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  margin-block: 1rem;
+}
+
+.intro p {
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+.intro nav {
+  margin-block-start: 2rem;
+  border-top: 1px solid var(--frame);
+}
+
+.intro nav a {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--frame);
+  font-size: 1.25rem;
+}
+
+.intro nav a::after {
+  content: "←";
+}
+
+.intro a:hover,
+.intro nav a::after {
+  color: var(--accent);
+}
