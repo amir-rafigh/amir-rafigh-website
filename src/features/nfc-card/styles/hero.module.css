@@ -17,6 +17,10 @@
   color: var(--muted);
 }
 
+.actions {
+  margin-block-start: 24px;
+}
+
 .demo {
   width: min(100%, 480px);
   justify-self: center;
