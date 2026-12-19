@@ -1,18 +1,19 @@
 import { CopyEmailButton } from "./copy-email-button";
-import { ArrowUpRight, GitHubIcon, InstagramIcon, LinkedInIcon, MailIcon, PhoneIcon, TelegramIcon } from "./portfolio-icons";
-import { profile } from "@/features/portfolio/data/portfolio";
+import { ArrowUpRight } from "./portfolio-icons";
+import { GitHubIcon, InstagramIcon, LinkedInIcon, MailIcon, PhoneIcon, TelegramIcon } from "@/components/contact-icons";
+import { contact } from "@/config/contact";
 import type { PortfolioCopy } from "@/features/portfolio/data/portfolio-locales";
 
 function getContactMethods(copy: PortfolioCopy) {
   const text = copy.contactLinks;
   return [
     { id: "email", label: copy.email, action: text.emailAction, hint: text.emailHint,
-      value: profile.email, href: profile.email ? `mailto:${profile.email}` : "", Icon: MailIcon, external: false },
+      value: contact.email, href: contact.email ? `mailto:${contact.email}` : "", Icon: MailIcon, external: false },
     { id: "telegram", label: copy.telegram, action: text.telegramAction, hint: text.telegramHint,
-      value: profile.telegramUrl ? `@${profile.telegramUrl.replace(/\/$/, "").split("/").pop()}` : "",
-      href: profile.telegramUrl, Icon: TelegramIcon, external: true },
+      value: contact.telegramUrl ? `@${contact.telegramUrl.replace(/\/$/, "").split("/").pop()}` : "",
+      href: contact.telegramUrl, Icon: TelegramIcon, external: true },
     { id: "phone", label: text.phone, action: text.phoneAction, hint: text.phoneHint,
-      value: profile.tel, href: profile.tel ? `tel:${profile.tel}` : "", Icon: PhoneIcon, external: false },
+      value: contact.tel, href: contact.tel ? `tel:${contact.tel}` : "", Icon: PhoneIcon, external: false },
   ].filter(({ href }) => Boolean(href));
 }
 
@@ -32,9 +33,9 @@ export function QuickContactLinks({ copy, mobile = false }: { copy: PortfolioCop
 
 export function SocialLinks({ copy }: { copy: PortfolioCopy }) {
   const links = [
-    { label: copy.contactLinks.linkedin, href: profile.linkedinUrl, Icon: LinkedInIcon },
-    { label: copy.contactLinks.github, href: profile.githubUrl, Icon: GitHubIcon },
-    { label: copy.instagram, href: profile.instagramUrl, Icon: InstagramIcon },
+    { label: copy.contactLinks.linkedin, href: contact.linkedinUrl, Icon: LinkedInIcon },
+    { label: copy.contactLinks.github, href: contact.githubUrl, Icon: GitHubIcon },
+    { label: copy.instagram, href: contact.instagramUrl, Icon: InstagramIcon },
   ].filter(({ href }) => Boolean(href));
 
   return (
